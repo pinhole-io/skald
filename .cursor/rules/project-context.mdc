@@ -1,0 +1,25 @@
+---
+description: Microphone voice capture and Groq speech transcription.
+alwaysApply: true
+---
+
+# skald (crate: `skald`)
+
+Microphone capture and Groq transcription library at `projects/skald/`.
+
+## Boundary
+
+- Audio stays in memory as mono `f32` samples and an in-memory 16-bit WAV `VoiceClip`.
+- Do not write audio files to disk.
+- Do not store UI strings or locale text in this crate. Callers map `VoiceError` variants.
+- The caller supplies the Groq API key at transcription time.
+
+## Safety
+
+- Never include the API key or sample values in `VoiceError`, logs, or `Debug` output.
+- Keep `MAX_SAMPLES` (`12_000_000`) to bound memory and stay under Groq's upload limit.
+- Drop `VoiceCapture` stops the capture thread and joins it cleanly.
+
+## Tests
+
+- `cargo test` tests JSON parsing, WAV encoding round-trip, and stereo-to-mono downmix without opening a microphone or calling Groq.
