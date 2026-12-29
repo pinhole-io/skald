@@ -123,6 +123,20 @@ pub struct VoiceClip {
     truncated: bool,
 }
 
+impl VoiceClip {
+    /// Encoded 16-bit mono WAV bytes kept in memory.
+    #[must_use]
+    pub fn wav(&self) -> &[u8] {
+        &self.wav
+    }
+
+    /// True when recording stopped at the in-memory sample limit.
+    #[must_use]
+    pub fn truncated(&self) -> bool {
+        self.truncated
+    }
+}
+
 /// Stop `capture` and encode a WAV.
 ///
 /// An empty clip returns an error and does not keep samples.
@@ -422,5 +436,17 @@ mod tests {
             panic!("sample buffer mutex poisoned");
         };
         assert_eq!(buf.samples, vec![2.0, 3.0]);
+    }
+
+    #[test]
+    fn voice_clip_exposes_wav_bytes_and_truncated_flag() -> Result<(), Box<dyn std::error::Error>> {
+        let wav = encode_wav(&[0.25], 16_000)?;
+        let clip = VoiceClip {
+            wav: wav.clone(),
+            truncated: true,
+        };
+        assert_eq!(clip.wav(), wav.as_slice());
+        assert!(clip.truncated());
+        Ok(())
     }
 }
