@@ -75,6 +75,7 @@ sudo apt install libasound2-dev
 ```bash
 cargo fmt
 cargo clippy --all-targets -- -D warnings
+bash scripts/check-max-lines.sh
 cargo test
 ```
 
