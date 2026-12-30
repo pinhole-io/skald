@@ -8,6 +8,8 @@
 
 `skald` opens an input device with `cpal`, mixes samples to mono, encodes a 16-bit WAV in memory, and sends that clip to Groq. It does not write audio files to disk.
 
+Writing: [Voice audio from the microphone should never hit disk](https://blog.nyoung.dev/posts/voice-audio-should-never-hit-disk/)
+
 ## Contents
 
 - [Requirements](#requirements)
